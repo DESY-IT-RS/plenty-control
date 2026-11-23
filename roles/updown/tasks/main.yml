@@ -1,0 +1,51 @@
+
+- when:
+    - hostvars[ansible_host]["boot_state"] == "up"
+
+  block:
+    # try to connect to host
+    - wait_for_connection:
+        sleep: 1
+        timeout: 5
+
+  # if connect fails, rescue is triggered
+  rescue:
+    - debug:
+        msg: "booting {{ inventory_hostname }}..."
+
+    # trigger boot and stop for this host
+    # could be anything: uri, bash -> ipmitool, ...
+    - name: "boot host"
+      local_action: "ansible.builtin.uri"
+      args:
+        url: "https://foreman.desy.de/api/v2/hosts/{{ ansible_host }}/power?power_action=on"
+        user: "{{ vault_foreman_user }}"
+        password: "{{ vault_foreman_pass }}"
+        method: "PUT"
+        force_basic_auth: True
+        headers:
+          Content-Type: application/json
+          Accept: application/json
+
+    # dont log this as error, just end play for this host
+    - meta: clear_host_errors
+    - meta: end_host
+
+
+- when:
+    - hostvars[ansible_host]["boot_state"] == "down"
+  block:
+    # if we cant get connection, this host is already turned off
+    # (just list in `rescue`)
+    - wait_for_connection:
+        sleep: 1
+        timeout: 5
+
+    # otherwise, issue shutdown
+    - community.general.shutdown:
+    # end after shutdown
+    - meta: end_host
+
+  rescue:
+    - meta: clear_host_errors
+    - meta: end_host

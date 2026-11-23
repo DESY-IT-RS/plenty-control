@@ -1,0 +1,33 @@
+[project]
+name = "plenty_control"
+version = "0.0.0"
+description = "plenty_control - apply changes from plenty_plan to the cluster"
+requires-python = ">=3.9"
+
+dependencies = [
+	"ansible==8.7.0",
+]
+
+[tool.setuptools]
+py-modules = []
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.bumpversion]
+commit = true
+tag = true
+
+[project.optional-dependencies]
+bump = [
+	"bump-my-version==1.1.1",
+]
+test = [
+	#"pytest==8.3.5",
+	#"time-machine==2.16.0",
+]
+dev = [
+    "plenty_control[bump,test]",
+]
+

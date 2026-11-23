@@ -1,0 +1,11 @@
+---
+- name: updown
+  hosts: all
+  gather_facts: false
+  remote_user: root
+     
+  roles:
+    - updown
+    - cpugovernor
+    - condor_startjobs
+

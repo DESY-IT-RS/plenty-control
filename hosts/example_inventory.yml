@@ -1,0 +1,16 @@
+m720q:
+  hosts:
+    some_hostname:
+      ansible_host: some_hostname
+      ansible_user: root
+      boot_state: "up"
+      cpu_governor: "ondemand"
+
+    some_other_hostname:
+      ansible_host: some_other_hostname
+      ansible_user: root
+      boot_state: "down"
+      cpu_governor: "powersave"
+
+
+

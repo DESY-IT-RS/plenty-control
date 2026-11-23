@@ -1,0 +1,15 @@
+
+# set governor
+# this *should* be a separate playbook, but it seems like that `end_host` from the previous step isnt carried over to the next playbook
+
+- name: get current cpu governor
+  shell: cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
+  # this never "changes"
+  # we just use it to compare output
+  changed_when: false
+  register: current_cpu_governor
+
+- name: set cpu governor
+  when: current_cpu_governor.stdout != cpu_governor
+  ansible.builtin.shell: "cpupower frequency-set -g {{ cpu_governor }}"
+

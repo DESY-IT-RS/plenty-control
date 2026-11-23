@@ -1,0 +1,22 @@
+
+## enable condor worker and set conditions
+
+
+- name: get current starting condition
+  shell: condor_config_val -startd StartJobs
+  # this never "changes"
+  # we just use it to compare output
+  changed_when: false
+  register: current_start_condition
+
+- name: set starting condition
+  when: current_start_condition.stdout != condor_start_condition
+  ansible.builtin.shell: "condor_config_val -startd -rset \"StartJobs = {{ condor_start_condition }}\""
+  register: new_start_condition
+
+# if a condition changed, we need to reload condor
+- name: reload condor service
+  when: new_start_condition.changed
+  ansible.builtin.systemd_service:
+    name: condor.service
+    state: reloaded
