@@ -42,6 +42,9 @@
         timeout: 5
 
     # otherwise, issue shutdown
+    - name: kill condor daemon
+      ansible.builtin.shell: "condor_off -fast"
+
     - community.general.shutdown:
     # end after shutdown
     - meta: end_host
