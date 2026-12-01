@@ -22,6 +22,15 @@ and add the needed config - see `hosts/group_vars/all/vault.yml.dist` for a temp
 
 `plenty-control` needs to have ssh access to all execution points. If you dont have something in place already, generate a new ssh keypair and distribute the public key to your EPs.
 
+## usage
+
+Run `plenty-control` with
+
+    ansible-playbook --inventory hosts/inventory.yaml site.yml
+
+
+For a more permanent installation, it is recommended to run this tool as a systemd unit. Example unit files can be found in `systemd_units/`.
+
 
 ## condor setup
 

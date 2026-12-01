@@ -1,4 +1,5 @@
 
+vault_foreman_url: "https://foreman.desy.de/"
 vault_foreman_user: ""
 vault_foreman_pass: ""
 

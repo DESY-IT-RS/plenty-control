@@ -18,7 +18,7 @@
     - name: "boot host"
       local_action: "ansible.builtin.uri"
       args:
-        url: "https://foreman.desy.de/api/v2/hosts/{{ ansible_host }}/power?power_action=on"
+        url: "{{ vault_foreman_url }}/api/v2/hosts/{{ ansible_host }}/power?power_action=on"
         user: "{{ vault_foreman_user }}"
         password: "{{ vault_foreman_pass }}"
         method: "PUT"

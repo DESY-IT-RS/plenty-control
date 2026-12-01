@@ -1,0 +1,10 @@
+[Unit]
+Description=apply the changes from plenty-plan
+
+[Service]
+Type=oneshot
+ExecStart=bash -c "/var/spool/plenty-control/env/bin/ansible-playbook --inventory hosts/inventory.yaml site.yml"
+WorkingDirectory=/var/spool/plenty-control/
+
+[Install]
+WantedBy=multi-user.target

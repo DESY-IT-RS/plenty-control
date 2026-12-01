@@ -1,4 +1,6 @@
 
 .vault_pass
 hosts/inventory.yaml
+hosts/group_vars/all/vault.yml
 manage.env
+plenty_control.egg-info/

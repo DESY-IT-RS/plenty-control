@@ -1,0 +1,8 @@
+[Unit]
+Description=apply the changes from plenty-plan
+
+[Path]
+PathModified=/var/spool/plenty-control/hosts/inventory.yaml
+
+[Install]
+WantedBy=multi-user.target
