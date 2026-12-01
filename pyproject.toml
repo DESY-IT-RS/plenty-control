@@ -1,6 +1,6 @@
 [project]
 name = "plenty_control"
-version = "0.0.0"
+version = "0.0.1"
 description = "plenty_control - apply changes from plenty_plan to the cluster"
 requires-python = ">=3.9"
 
